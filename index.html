@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Utyy 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  width:100vw;
+  height:100vh;
+  background:linear-gradient(135deg,#ffc0cb,#ff7f9f);
+  font-family:'Baloo 2', cursive;
+  overflow:hidden;
+}
+
+/* KOTAK */
+.gift-container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  cursor:pointer;
+  z-index:10;
+}
+.box-bottom{
+  width:280px;
+  height:180px;
+  background:#ff69b4;
+  border-radius:15px;
+  border:5px solid #d82987;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.box-lid{
+  width:320px;
+  height:60px;
+  background:#ffb6c1;
+  border:5px solid #d82987;
+  border-radius:15px 15px 0 0;
+  position:absolute;
+  top:-60px;
+  left:-20px;
+  transform-origin:bottom;
+  transition:0.8s;
+}
+.gift-container.open .box-lid{
+  transform:rotateX(80deg) translateY(-20px);
+}
+.click-text{
+  font-size:34px;
+  color:white;
+}
+
+/* TEKS */
+.floating-message{
+  position:fixed;
+  font-size:26px;
+  color:#8b005e;
+  white-space:nowrap;
+  pointer-events:none;
+  will-change:transform;
+}
+
+/* LOVE */
+.floating-heart{
+  position:fixed;
+  font-size:20px;
+  animation:heartUp 6s linear infinite;
+}
+@keyframes heartUp{
+  from{transform:translateY(0);opacity:0;}
+  20%{opacity:1;}
+  to{transform:translateY(-260px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="gift-container" onclick="openGift()">
+  <div class="box-lid"></div>
+  <div class="box-bottom">
+    <div class="click-text">💗 KLIK UTK UTYY 🎁</div>
+  </div>
+</div>
+
+<script>
+const messages=[
+ "💗 love uu utyyy 💗",
+ "💗 sayang utyy 💗",
+ "💗 best friends forever 💗",
+ "💗 manusia favorit aku 💗",
+ "💗 utyy cantik 💗",
+ "💗 emmuuaaahhh 💗"
+];
+
+let opened=false;
+
+function openGift(){
+ if(opened) return;
+ opened=true;
+
+ document.querySelector('.gift-container').classList.add('open');
+ document.querySelector('.click-text').style.display='none';
+
+ const box=document.querySelector('.box-bottom').getBoundingClientRect();
+
+ messages.forEach((txt,i)=>{
+   setTimeout(()=>{
+     const m=document.createElement('div');
+     m.className='floating-message';
+     m.textContent=txt;
+     document.body.appendChild(m);
+
+     // POSISI AWAL: DALAM KOTAK
+     let x = box.left + box.width/2;
+     let y = box.top + box.height/2;
+
+     // fase keluar kotak
+     let phase = "out";
+
+     let vx = (Math.random()<0.5?-1:1)*(0.8+Math.random()*0.6);
+     let vy = (Math.random()<0.5?-1:1)*(0.8+Math.random()*0.6);
+
+     function move(){
+       if(phase==="out"){
+         y -= 1.5;
+         if(y < box.top - 30){
+           phase="free";
+         }
+       } else {
+         x += vx;
+         y += vy;
+
+         const w=m.offsetWidth, h=m.offsetHeight;
+
+         if(x<10 || x+w>innerWidth-10) vx*=-1;
+         if(y<10 || y+h>innerHeight-10) vy*=-1;
+       }
+
+       m.style.transform=`translate(${x}px,${y}px)`;
+       requestAnimationFrame(move);
+     }
+     move();
+   }, i*350);
+ });
+
+ for(let i=0;i<10;i++){
+   const h=document.createElement('div');
+   h.className='floating-heart';
+   h.textContent='💗';
+   h.style.left=Math.random()*100+'%';
+   h.style.top='100%';
+   h.style.animationDelay=Math.random()*4+'s';
+   document.body.appendChild(h);
+ }
+}
+</script>
+
+</body>
+</html>
